@@ -11,3 +11,48 @@ paypal
 bezsennosc42@gmail.com
 
 abcdef123
+
+
+
+db
+
+-- Table: bike
+
+-- DROP TABLE bike;
+
+CREATE TABLE bike
+(
+  id serial NOT NULL,
+  owner_fk serial NOT NULL,
+  "location" point,
+  available boolean,
+  CONSTRAINT bike_pkey PRIMARY KEY (id),
+  CONSTRAINT userfk FOREIGN KEY (owner_fk)
+      REFERENCES "user" (id) MATCH SIMPLE
+      ON UPDATE NO ACTION ON DELETE NO ACTION
+)
+WITH (
+  OIDS=FALSE
+);
+ALTER TABLE bike OWNER TO postgres;
+
+
+
+
+
+-- Table: "user"
+
+-- DROP TABLE "user";
+
+CREATE TABLE "user"
+(
+  id serial NOT NULL,
+  "name" character varying NOT NULL,
+  "login" character varying NOT NULL,
+  photourl character varying,
+  CONSTRAINT user_pkey PRIMARY KEY (id)
+)
+WITH (
+  OIDS=FALSE
+);
+ALTER TABLE "user" OWNER TO postgres;
