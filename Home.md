@@ -56,3 +56,21 @@ WITH (
   OIDS=FALSE
 );
 ALTER TABLE "user" OWNER TO postgres;
+
+
+-- Table: rating
+
+-- DROP TABLE rating;
+
+CREATE TABLE rating
+(
+  id integer NOT NULL DEFAULT nextval('ratings_id_seq'::regclass),
+  user_fk integer NOT NULL DEFAULT nextval('ratings_user_fk_seq'::regclass),
+  rating integer NOT NULL,
+  CONSTRAINT ratings_pkey PRIMARY KEY (id)
+)
+WITH (
+  OIDS=FALSE
+);
+ALTER TABLE rating
+  OWNER TO postgres;
