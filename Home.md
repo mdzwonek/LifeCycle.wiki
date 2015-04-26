@@ -16,6 +16,7 @@ abcdef123
 
 db
 
+```
 -- Table: bike
 
 -- DROP TABLE bike;
@@ -24,8 +25,9 @@ CREATE TABLE bike
 (
   id serial NOT NULL,
   owner_fk serial NOT NULL,
-  "location" point,
+  location point,
   available boolean,
+  code character varying,
   CONSTRAINT bike_pkey PRIMARY KEY (id),
   CONSTRAINT userfk FOREIGN KEY (owner_fk)
       REFERENCES "user" (id) MATCH SIMPLE
@@ -34,30 +36,31 @@ CREATE TABLE bike
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE bike OWNER TO postgres;
+ALTER TABLE bike
+  OWNER TO postgres;
+```
+```
+-- Table: picture
 
+-- DROP TABLE picture;
 
-
-
-
--- Table: "user"
-
--- DROP TABLE "user";
-
-CREATE TABLE "user"
+CREATE TABLE picture
 (
   id serial NOT NULL,
-  "name" character varying NOT NULL,
-  "login" character varying NOT NULL,
-  photourl character varying,
-  CONSTRAINT user_pkey PRIMARY KEY (id)
+  bike_fk serial NOT NULL,
+  url character varying,
+  CONSTRAINT picture_pkey PRIMARY KEY (id),
+  CONSTRAINT bikefk FOREIGN KEY (bike_fk)
+      REFERENCES bike (id) MATCH SIMPLE
+      ON UPDATE NO ACTION ON DELETE NO ACTION
 )
 WITH (
   OIDS=FALSE
 );
-ALTER TABLE "user" OWNER TO postgres;
-
-
+ALTER TABLE picture
+  OWNER TO postgres;
+```
+```
 -- Table: rating
 
 -- DROP TABLE rating;
@@ -74,3 +77,23 @@ WITH (
 );
 ALTER TABLE rating
   OWNER TO postgres;
+```
+```
+-- Table: "user"
+
+-- DROP TABLE "user";
+
+CREATE TABLE "user"
+(
+  id serial NOT NULL,
+  name character varying NOT NULL,
+  login character varying NOT NULL,
+  photourl character varying,
+  CONSTRAINT user_pkey PRIMARY KEY (id)
+)
+WITH (
+  OIDS=FALSE
+);
+ALTER TABLE "user"
+  OWNER TO postgres;
+```
