@@ -17,6 +17,26 @@ abcdef123
 db
 
 ```
+-- Table: "user"
+
+-- DROP TABLE "user";
+
+CREATE TABLE "user"
+(
+  id serial NOT NULL,
+  name character varying NOT NULL,
+  login character varying NOT NULL,
+  photourl character varying,
+  CONSTRAINT user_pkey PRIMARY KEY (id)
+)
+WITH (
+  OIDS=FALSE
+);
+ALTER TABLE "user"
+  OWNER TO postgres;
+
+
+```
 -- Table: bike
 
 -- DROP TABLE bike;
@@ -78,22 +98,4 @@ WITH (
 ALTER TABLE rating
   OWNER TO postgres;
 ```
-```
--- Table: "user"
-
--- DROP TABLE "user";
-
-CREATE TABLE "user"
-(
-  id serial NOT NULL,
-  name character varying NOT NULL,
-  login character varying NOT NULL,
-  photourl character varying,
-  CONSTRAINT user_pkey PRIMARY KEY (id)
-)
-WITH (
-  OIDS=FALSE
-);
-ALTER TABLE "user"
-  OWNER TO postgres;
 ```
